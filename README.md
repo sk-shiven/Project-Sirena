@@ -175,7 +175,8 @@ _For full system scope and constraints, see [docs/project_scope.md](docs/project
 ## Roadmap
 
 - [x] **Phase 1.0 — Project Scaffold:** Git setup, `.gitignore`, Maven/Spring Boot 4.2.1 setup, package contracts, and REST route stubs
-- [ ] **Phase 1.1 — Corpus & Tokenizer Setup:** Download/normalize static samples (Wikipedia, Internet Archive, research papers) and implement pure Java tokenizer + position-tracking unit tests
+- [x] **Phase 1.1a — Corpus Acquisition & Normalization:** Downloaded `1,944` raw documents (`1,500` Wikipedia, `200` OpenAlex, `244` Internet Archive) and normalized `1,943` documents into `data/normalized/corpus.jsonl` with parser & corpus validation unit tests
+- [ ] **Phase 1.1b — Tokenizer & Position Tracking:** Implement pure Java tokenizer (HTML/markup stripping, lowercasing, stop-word removal, positional tracking) + unit tests
 - [ ] **Phase 2 — Core Index, BM25 & Phrase Search:** Positional inverted index, BM25 scorer, and exact phrase matching
 - [ ] **Phase 3 — Concurrent Ingestion & Persistence:** Bounded `BlockingQueue` worker pool, segment merge, and on-disk index + append-only document store
 - [ ] **Phase 4 — API, Snippets, Pagination & Logging:** Wire `/api/search`, `/api/suggest`, `/api/stats` with highlighted snippets, bounded pagination, query logging, and Trie autocomplete

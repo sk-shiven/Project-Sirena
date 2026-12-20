@@ -215,14 +215,14 @@ def fetch_papers(target: int) -> None:
         return
 
     api_url = "https://api.openalex.org/works"
-    cursor = "*"
+    page = 1
 
-    while cursor and len(done_ids) < target:
+    while len(done_ids) < target:
         params = {
             "search": OPENALEX_QUERY,
             "filter": "has_abstract:true,language:en",
             "per-page": 200,
-            "cursor": cursor,
+            "page": page,
         }
         data = get_json(api_url, params=params)
         if not data:
@@ -277,7 +277,7 @@ def fetch_papers(target: int) -> None:
             if len(done_ids) % 250 == 0:
                 print(f"[Papers] {len(done_ids)}/{target}")
 
-        cursor = data.get("meta", {}).get("next_cursor")
+        page += 1
         time.sleep(0.2)
 
 
