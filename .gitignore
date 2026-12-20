@@ -1,0 +1,24 @@
+# OS & IDE
+.DS_Store
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+
+# Build outputs
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+
+# Data directories (raw dumps & normalized corpus)
+data/raw/*
+data/normalized/*
+!data/raw/.gitkeep
+!data/normalized/.gitkeep
